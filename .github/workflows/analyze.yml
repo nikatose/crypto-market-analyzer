@@ -1,16 +1,17 @@
 name: Market Analysis
 
 on:
+  push:
+    branches:
+      - main
+  pull_request:
   workflow_dispatch:
 
 jobs:
-
   analyze:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -24,5 +25,6 @@ jobs:
           python -m unittest discover -s tests -v
 
       - name: Run market analyzer
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python -m src.main
