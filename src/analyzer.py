@@ -1,3 +1,4 @@
+from math import isfinite
 from statistics import mean, pstdev
 
 
@@ -5,6 +6,9 @@ def parse_klines(klines):
     candles = []
 
     for candle in klines:
+        if len(candle) < 6:
+            raise ValueError("Each kline must contain at least six fields.")
+
         candles.append({
             "open_time": candle[0],
             "open": float(candle[1]),
@@ -24,8 +28,15 @@ def calculate_returns(closes):
         closes,
         closes[1:]
     ):
-        if previous == 0:
-            continue
+        if (
+            not isfinite(previous)
+            or not isfinite(current)
+            or previous <= 0
+            or current <= 0
+        ):
+            raise ValueError(
+                "Closing prices must be finite numbers greater than zero."
+            )
 
         returns.append(
             (current - previous) / previous
