@@ -30,6 +30,13 @@ class AnalyzerTests(unittest.TestCase):
             0.10
         )
 
+    def test_returns_reject_non_positive_closing_prices(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "Closing prices must be finite numbers greater than zero"
+        ):
+            calculate_returns([100, 0, 110])
+
     def test_analysis(self):
         candles = [
             {
