@@ -30,9 +30,7 @@ class AnalyzerTests(unittest.TestCase):
             0.10
         )
 
-
     def test_analysis(self):
-
         candles = [
             {
                 "open_time": 1,
@@ -76,9 +74,30 @@ class AnalyzerTests(unittest.TestCase):
             90
         )
 
+    def test_analyze_rejects_empty_candles(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "No candle data available"
+        ):
+            analyze([])
+
+    def test_analyze_requires_two_candles(self):
+        candle = {
+            "open_time": 1,
+            "open": 100,
+            "high": 110,
+            "low": 90,
+            "close": 105,
+            "volume": 10
+        }
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "At least two candles are required"
+        ):
+            analyze([candle])
 
     def test_market_classification(self):
-
         trend, volatility = classify_market(
             6,
             2
